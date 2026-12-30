@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile POD Scanner</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://unpkg.com/@zxing/browser@0.2.1/umd/index.min.js"></script>
+</head>
+<body class="mobile-page">
+<header>
+  <div>
+    <p class="eyebrow">PHONE SCANNER</p>
+    <h1>Scan a POD</h1>
+    <p class="sub">Scanned docket numbers are sent to your laptop dashboard.</p>
+  </div>
+  <a class="local-tag" href="/">Laptop dashboard</a>
+</header>
+<main class="mobile-main">
+  <section class="panel">
+    <h2>1. Capture barcode</h2>
+    <p class="hint">Tap below. Your phone camera will open. Keep the barcode clear and inside the photo.</p>
+    <label class="capture-button" for="podPhoto">Open camera and scan POD</label>
+    <input id="podPhoto" class="file-input" type="file" accept="image/*" capture="environment">
+    <p id="scanStatus" class="hint" role="status">Waiting for a POD photo.</p>
+  </section>
+  <section class="panel">
+    <h2>2. Check and send docket</h2>
+    <label for="docketValue">Detected barcode / docket number</label>
+    <input id="docketValue" autocomplete="off" placeholder="Barcode value appears here">
+    <button id="sendBtn" class="primary full-button" type="button">Send to laptop</button>
+    <p id="sendStatus" role="status"></p>
+    <p class="hint">If the photo cannot be decoded, type the docket number manually and send it.</p>
+  </section>
+  <section class="panel">
+    <h2>How it connects</h2>
+    <p class="hint">Phone and laptop must use the same Wi-Fi network. This page sends the docket to the Flask app running on your laptop. The laptop dashboard checks for new scans and displays them in its incoming scan list.</p>
+  </section>
+</main>
+<script src="/static/mobile.js"></script>
+</body>
+</html>

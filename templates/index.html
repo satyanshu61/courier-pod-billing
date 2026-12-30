@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courier POD Billing</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <p class="eyebrow">LOCAL COURIER OPERATIONS</p>
+    <h1>POD Billing Desk</h1>
+    <p class="sub">Receive mobile scans • verify client • save shipment • export separate Excel bills</p>
+  </div>
+  <a class="local-tag" href="/scan">Open phone scanner</a>
+</header>
+<main>
+  <section class="stats">
+    <article><span>Shipments this month</span><strong id="shipmentCount">0</strong></article>
+    <article><span>Registered clients</span><strong id="clientCount">0</strong></article>
+  </section>
+
+  <section class="panel incoming-panel">
+    <div class="panel-heading">
+      <div><p class="eyebrow">LIVE PHONE CONNECTION</p><h2>Incoming mobile scans</h2></div>
+      <span id="connectionState" class="status-pill">Waiting for phone scans</span>
+    </div>
+    <p class="hint">Keep this page open on the laptop. When you send a barcode from the phone, it appears here automatically. Select a scan to load its docket number into the shipment form.</p>
+    <div id="incomingScans" class="incoming-list"><p class="empty-state">No new scans yet. Open <strong>/scan</strong> on your phone.</p></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <div><p class="eyebrow">STEP 01</p><h2>Verify shipment details</h2></div>
+      <span class="hint">Phone / USB / manual docket</span>
+    </div>
+    <label for="docket">Docket / barcode value</label>
+    <input id="docket" autocomplete="off" placeholder="Choose an incoming scan or type docket number">
+    <div class="form-grid">
+      <div class="wide"><label for="client">Client</label><select id="client"><option value="">Select client</option></select></div>
+      <div><label for="bookingDate">Booking date (optional)</label><input id="bookingDate" type="date"></div>
+      <div><label for="weight">Weight (KG)</label><input id="weight" type="number" min="0" step="0.01" placeholder="Leave blank if unknown"></div>
+      <div><label for="destination">Destination</label><input id="destination" placeholder="Optional"></div>
+      <div><label for="amount">Amount (₹)</label><input id="amount" type="number" min="0" step="0.01" placeholder="Optional"></div>
+    </div>
+    <div class="notice">Prototype only: mobile barcode transfer and laptop display work locally. Client selection and shipment details are confirmed by you. Handwriting OCR and DTDC tracking are not connected in this demo. Unknown weight stays blank.</div>
+    <button id="saveBtn" class="primary" type="button">Save shipment</button>
+    <p id="message" role="status"></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">STEP 02</p><h2>Monthly shipment records</h2></div><input id="month" type="month"></div>
+    <div class="table-wrap"><table><thead><tr><th>Docket</th><th>Client</th><th>Date</th><th>Weight</th><th>Destination</th><th>Amount</th></tr></thead><tbody id="records"><tr><td colspan="6">No records yet.</td></tr></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <p class="eyebrow">STEP 03</p><h2>Export separate client Excel</h2>
+    <div class="form-grid"><div><label for="exportClient">Client</label><select id="exportClient"></select></div><div><label for="exportMonth">Billing month</label><input id="exportMonth" type="month"></div></div>
+    <button id="exportBtn" class="primary" type="button">Download this client's Excel bill</button>
+  </section>
+
+  <section class="panel">
+    <p class="eyebrow">CLIENT MASTER</p><h2>Add a client</h2>
+    <div class="form-grid"><div><label for="clientCode">Client code</label><input id="clientCode" placeholder="C003"></div><div><label for="clientName">Official client name</label><input id="clientName" placeholder="Client billing name"></div><div class="wide"><label for="aliases">Name variations (optional)</label><input id="aliases" placeholder="Sharma; Sharma Electronic"></div></div>
+    <button id="addClientBtn" class="secondary" type="button">Add client</button>
+  </section>
+  <footer>Local prototype. Data is stored in courier_billing.db on the laptop. Back up this file regularly.</footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
